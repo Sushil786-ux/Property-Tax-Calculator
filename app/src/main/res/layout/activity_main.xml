@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F3F6FA"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Property Tax Calculator"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#172554"
+            android:gravity="center"
+            android:padding="15dp" />
+
+        <!-- Owner Name -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Property Owner Name"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#333333" />
+
+        <EditText
+            android:id="@+id/etOwnerName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter Owner Name"
+            android:inputType="textCapWords"
+            android:padding="12dp"
+            android:background="#FFFFFF" />
+
+        <!-- Property Type -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Property Type"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:layout_marginTop="12dp" />
+
+        <Spinner
+            android:id="@+id/spPropertyType"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:background="#FFFFFF" />
+
+        <!-- Property Area -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Property Area (Sq. Ft.)"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:layout_marginTop="12dp" />
+
+        <EditText
+            android:id="@+id/etArea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter Property Area"
+            android:inputType="numberDecimal"
+            android:padding="12dp"
+            android:background="#FFFFFF" />
+
+        <!-- Rate Per Square Feet -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Property Rate (₹ Per Sq. Ft.)"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:layout_marginTop="12dp" />
+
+        <EditText
+            android:id="@+id/etRate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter Rate Per Sq. Ft."
+            android:inputType="numberDecimal"
+            android:padding="12dp"
+            android:background="#FFFFFF" />
+
+        <!-- Annual Tax Rate -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Annual Property Tax Rate (%)"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:layout_marginTop="12dp" />
+
+        <EditText
+            android:id="@+id/etTaxRate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Example: 1.5"
+            android:inputType="numberDecimal"
+            android:padding="12dp"
+            android:background="#FFFFFF" />
+
+        <!-- Rebate -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Rebate (%)"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:layout_marginTop="12dp" />
+
+        <EditText
+            android:id="@+id/etRebate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter Rebate Percentage"
+            android:inputType="numberDecimal"
+            android:text="0"
+            android:padding="12dp"
+            android:background="#FFFFFF" />
+
+        <!-- Additional Charges -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Additional Charges (₹)"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:layout_marginTop="12dp" />
+
+        <EditText
+            android:id="@+id/etAdditionalCharges"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter Additional Charges"
+            android:inputType="numberDecimal"
+            android:text="0"
+            android:padding="12dp"
+            android:background="#FFFFFF" />
+
+        <!-- Calculate Button -->
+
+        <Button
+            android:id="@+id/btnCalculate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Calculate Property Tax"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="#2563EB" />
+
+        <!-- Result Card -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:elevation="3dp"
+            android:padding="18dp"
+            android:layout_marginTop="15dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Property Tax Summary"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                android:textColor="#172554"
+                android:gravity="center" />
+
+            <TextView
+                android:id="@+id/tvPropertyValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Property Value: ₹0"
+                android:textSize="16sp"
+                android:textColor="#333333"
+                android:padding="10dp" />
+
+            <TextView
+                android:id="@+id/tvBaseTax"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Base Property Tax: ₹0"
+                android:textSize="16sp"
+                android:textColor="#333333"
+                android:padding="10dp" />
+
+            <TextView
+                android:id="@+id/tvRebateAmount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Rebate Amount: ₹0"
+                android:textSize="16sp"
+                android:textColor="#15803D"
+                android:padding="10dp" />
+
+            <TextView
+                android:id="@+id/tvAdditional"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Additional Charges: ₹0"
+                android:textSize="16sp"
+                android:textColor="#333333"
+                android:padding="10dp" />
+
+            <TextView
+                android:id="@+id/tvFinalTax"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Final Property Tax: ₹0"
+                android:textSize="23sp"
+                android:textStyle="bold"
+                android:textColor="#15803D"
+                android:gravity="center"
+                android:padding="15dp" />
+
+        </LinearLayout>
+
+        <!-- Save Button -->
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Save Tax Record"
+            android:layout_marginTop="15dp"
+            android:backgroundTint="#16A34A" />
+
+        <!-- History -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Previous Tax Records"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:textColor="#172554"
+            android:layout_marginTop="25dp"
+            android:padding="8dp" />
+
+        <TextView
+            android:id="@+id/tvHistory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No Tax Records Available"
+            android:textSize="15sp"
+            android:textColor="#333333"
+            android:background="#FFFFFF"
+            android:padding="15dp" />
+
+    </LinearLayout>
+
+</ScrollView>
